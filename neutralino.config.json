@@ -1,0 +1,50 @@
+{
+  "$schema": "https://raw.githubusercontent.com/neutralinojs/neutralinojs/main/schemas/neutralino.config.schema.json",
+  "applicationId": "js.neutralino.sample",
+  "version": "1.0.0",
+  "defaultMode": "window",
+  "port": 14392,
+  "documentRoot": "/frontend/dist",
+  "url": "/",
+  "enableServer": true,
+  "enableNativeAPI": true,
+  "tokenSecurity": "one-time",
+  "logging": {
+    "enabled": true,
+    "writeToLogFile": true
+  },
+  "nativeAllowList": [
+    "storage.*"
+  ],
+  "modes": {
+    "window": {
+      "title": "LanGameToolGen2",
+      "width": 1600,
+      "height": 900,
+      "minWidth": 1100,
+      "minHeight": 700,
+      "center": true,
+      "fullScreen": false,
+      "alwaysOnTop": false,
+      "icon": "/resources/icons/gamepad_icon.png",
+      "enableInspector": false,
+      "borderless": false,
+      "maximize": false,
+      "hidden": false,
+      "resizable": true,
+      "exitProcessOnClose": true,
+      "injectGlobals": true
+    }
+  },
+  "cli": {
+    "binaryName": "LanGameToolGen2",
+    "resourcesPath": "/frontend/dist",
+    "extensionsPath": "/extensions/",
+    "frontendLibrary": {
+      "patchFile": "/frontend/index.html",
+      "devUrl": "http://localhost:3000"
+    },
+    "binaryVersion": "6.4.0",
+    "clientVersion": "6.4.0"
+  }
+}

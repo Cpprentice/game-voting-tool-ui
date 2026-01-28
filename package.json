@@ -1,0 +1,15 @@
+{
+  "name": "game-voting-tool-client-dev",
+  "version": "2.0.0",
+  "description": "this is a wrapper package to specify the @neutralinojs/neu version",
+  "scripts": {
+    "check-version": "neu version",
+    "build": "neu build --release --embed-resources",
+    "dev": "neu run -- --window-enable-inspector"
+  },
+  "author": "Philipp Schmurr",
+  "packageManager": "pnpm@9.0.6+sha1.648f6014eb363abb36618f2ba59282a9eeb3e879",
+  "devDependencies": {
+    "@neutralinojs/neu": "^11.6.0"
+  }
+}
