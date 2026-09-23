@@ -25,6 +25,7 @@
       <router-view />
     </v-main>
     <ErrorDisplay></ErrorDisplay>
+    <PopupManager></PopupManager>
   </v-app>
 </template>
 

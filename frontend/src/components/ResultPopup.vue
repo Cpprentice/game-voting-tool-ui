@@ -47,7 +47,7 @@
             <v-spacer></v-spacer>
             <v-btn
                 text="Let's play"
-                @click="closeDialog"
+                @click="closeActiveDialog"
             ></v-btn>
         </v-card-actions>
         </v-card>
@@ -55,23 +55,20 @@
 </template>
   
 <script lang="ts" setup>
-import { sessionResult } from '@/providers/pollStateProvider';
-import { type UserGameVote } from '@cpprentice/gvt-client-api';
 import { useDialogQueue } from '@/providers/dialogQueueComposable';
+import { type VotingResultMessage } from '@cpprentice/gvt-client-api';
 import { computed } from 'vue';
 
-const showResultPopup = computed<boolean>(() => sessionResult.value.length > 0);
-const moreThanTwo = computed<boolean>(() => sessionResult.value.length > 2);
 const { closeActiveDialog } = useDialogQueue();
 
+const props = defineProps<{
+    message: VotingResultMessage | null
+}>();
 
-// function icon(userGameVote: UserGameVote): string {
-//     if (userGameVote.value > 0) return 'mdi-thumb-up';
-//     if (userGameVote.value < 0) return 'mdi-thumb-down';
-//     return 'mdi-numeric-0-box';
-// }
 
-async function closeDialog() {
-    sessionResult.value = [];
-}
+const sessionResult = computed(() => props.message?.body ?? [])
+const showResultPopup = computed<boolean>(() => props.message != null);
+const moreThanTwo = computed<boolean>(() => (props.message?.body.length ?? 0) > 2);
+
+
 </script>

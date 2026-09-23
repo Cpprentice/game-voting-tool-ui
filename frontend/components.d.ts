@@ -8,10 +8,12 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
+    CancellationPopup: typeof import('./src/components/CancellationPopup.vue')['default']
     ErrorDisplay: typeof import('./src/components/ErrorDisplay.vue')['default']
     GameList: typeof import('./src/components/GameList.vue')['default']
     HelloWorld: typeof import('./src/components/HelloWorld.vue')['default']
     IconTextButton: typeof import('./src/components/IconTextButton.vue')['default']
+    PopupManager: typeof import('./src/components/PopupManager.vue')['default']
     ResetButton: typeof import('./src/components/ResetButton.vue')['default']
     ResultPopup: typeof import('./src/components/ResultPopup.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
