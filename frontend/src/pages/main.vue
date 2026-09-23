@@ -15,18 +15,24 @@
       </v-row>
     </v-app-bar>
     <GameList />
-    <ResultPopup></ResultPopup>
   </div>
 </template>
 
 <script lang="ts" setup>
-import ResultPopup from "@/components/ResultPopup.vue";
-import { showError } from "@/providers/errorProvider";
-import { ref } from "vue";
+import { isGvtWebsocketInitialized } from "@/providers/websocket";
+import { onMounted, ref } from "vue";
+import router from '@/router';
+
 const searchString = ref("");
 
 function search() {
-  showError(searchString.value);
+  console.log(searchString.value);
 }
+
+onMounted(() => {
+  if (!isGvtWebsocketInitialized()) {
+    router.push('/');
+  }
+})
 
 </script>

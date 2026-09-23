@@ -1,5 +1,5 @@
 <template>
-    <v-card class="fill-height" color="white"> <!-- class="my-1" w-100 -->
+    <v-card class="fill-height" color="grey-darken-3"> <!-- class="my-1" w-100 -->
         <v-container class="fill-height justify-center pa-0 "><!--py-1 flex-column-->
             <!-- <v-col class="pa-0"> -->
                 <v-row class="w-100" justify="center">
@@ -28,15 +28,38 @@
                                 _mandatory="false"
                                 @update:model-value="choiceChanged"
                             ><!--style="flex-direction: column; height: 100% !important;" size="24" height="40px"-->
-                                <!-- density="compact" -->
-                                <v-btn style="background-color: #2196F3; " active-color="blue-darken-4" class="px-1" value="1"><!--width: 80px-->
+                                <!-- width: 80px density="compact" #2196F3  style="background-color: #64B5F6;"-->
+                                <!--<v-btn
+                                    base-color="blue-lighten-1"
+                                    active-color="blue-darken-4"
+                                    class="px-1"
+                                    value="1"
+                                >
                                     <div class="d-flex align-center">
                                         <v-icon>mdi-thumb-up</v-icon>
                                         <span class="ml-1">{{ gameVotes.likes }}</span>
                                     </div>
-                                </v-btn><!--height: 30px;-->
+                                </v-btn>-->
+                                <IconTextButton
+                                    icon="mdi-thumb-up"
+                                    base-color="blue-lighten-1"
+                                    active-color="blue-darken-4"
+                                    class="px-1"
+                                    :value="1"
+                                >
+                                    {{ gameVotes.likes }}
+                                </IconTextButton>
+                                <!--height: 30px;-->
                                 <!-- <v-btn icon="mdi-equal" style="background-color: black; height: 30px;"></v-btn> -->
-                                <IconTextButton icon="mdi-thumb-down" style="background-color: red;" active-color="red-darken-4" :value="-1">{{ gameVotes.dislikes }}</IconTextButton><!--height: 30px;-->
+                                <!--active-color="red-darken-4"-->
+                                <IconTextButton 
+                                    icon="mdi-thumb-down"
+                                    base-color="red-lighten-1"
+                                    active-color="#821111"
+                                    :value="-1"
+                                >
+                                    {{ gameVotes.dislikes }}
+                                </IconTextButton><!--style="background-color: red;"-->
                             </v-btn-toggle>
                             <!--{{ item.choice }}-->
                         </div>
@@ -70,12 +93,14 @@ import { ResponseError, type Game, type GameVotes } from '@cpprentice/gvt-client
 import { settings } from '@/providers/settingProvider';
 import { votingApi } from '@/providers/gvtApiProvider';
 import { votingSession } from '@/providers/pollStateProvider';
-import { showError } from '@/providers/errorProvider';
+import { useErrorQueue } from '@/providers/errorProvider';
 
 const props = defineProps<{
     gameVotes: GameVotes,
     // game: Game
 }>();
+
+const { showError } = useErrorQueue();
 
 // const choice = ref<number>(0);
 

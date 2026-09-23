@@ -1,11 +1,11 @@
 <template>
-    <v-card class="fill-height" color="white"
+    <v-card class="fill-height" color="grey-darken-3"
         @dragover.prevent
         @drop="onDrop"
     >
         <v-container class="fill-height justify-center pa-0">
             <v-row class="w-100" justify="center">
-                <v-col cols="12" justify="center" style="text-align: center">
+                <v-col cols="12" class="d-flex justify-center" justify="center">
                     <v-icon size="150">mdi-plus-box-outline</v-icon>
                 </v-col>
             </v-row>

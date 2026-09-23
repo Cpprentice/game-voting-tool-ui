@@ -1,5 +1,5 @@
 <template>
-    <v-dialog max-width="800" min-widht="800" v-model="showResultPopup" persistent>
+    <v-dialog max-width="800" min-width="800" v-model="showResultPopup" persistent>
         <v-card title="And the winner is ...">
         <v-card-text>
             <v-row>
@@ -16,7 +16,7 @@
                             {{ userVoting.userName }}
                         </v-chip>
                     </v-row>-->
-                    <user-choices :userVotes="sessionResult?.[1]?.userVotes"></user-choices>
+                    <user-choices :userVotes="sessionResult?.[1]?.userVotes ?? []"></user-choices>
                 </v-col>
                 <v-col cols="4">
                     <v-row>
@@ -26,7 +26,7 @@
                             class="mt-0"
                         ></v-img>
                     </v-row>
-                    <user-choices :userVotes="sessionResult?.[0]?.userVotes"></user-choices>
+                    <user-choices :userVotes="sessionResult?.[0]?.userVotes ?? []"></user-choices>
                 </v-col>
                 <v-col cols="4" style="text-align: center">
                     <v-row>
@@ -38,7 +38,7 @@
                         ></v-img>
                         <v-icon v-if="!moreThanTwo" size="150" class="mt-16">mdi-plus-box-outline</v-icon>
                     </v-row>
-                    <user-choices v-if="moreThanTwo" :userVotes="sessionResult?.[2]?.userVotes"></user-choices>
+                    <user-choices v-if="moreThanTwo" :userVotes="sessionResult?.[2]?.userVotes ?? []"></user-choices>
                 </v-col>
             </v-row>
         </v-card-text>
@@ -57,10 +57,13 @@
 <script lang="ts" setup>
 import { sessionResult } from '@/providers/pollStateProvider';
 import { type UserGameVote } from '@cpprentice/gvt-client-api';
+import { useDialogQueue } from '@/providers/dialogQueueComposable';
 import { computed } from 'vue';
 
 const showResultPopup = computed<boolean>(() => sessionResult.value.length > 0);
 const moreThanTwo = computed<boolean>(() => sessionResult.value.length > 2);
+const { closeActiveDialog } = useDialogQueue();
+
 
 // function icon(userGameVote: UserGameVote): string {
 //     if (userGameVote.value > 0) return 'mdi-thumb-up';

@@ -1,8 +1,10 @@
 import { resetSettings, settings } from '@/providers/settingProvider'
 import { GameVotesFromJSON, VotingSessionFromJSON } from '@cpprentice/gvt-client-api';
 import { sessionResult, votingSession } from '@/providers/pollStateProvider';
-import { showError } from './errorProvider';
+import { useErrorQueue } from './errorProvider';
 import router from '@/router';
+
+const { showError } = useErrorQueue();
 
 type WebSocketEvent = 'poll-state';
 
@@ -81,6 +83,10 @@ export function gvtWebsocket() {
         _gvtWebsocket = new WebSocketService(`ws://${settings.value.hostname}:${settings.value.port}/ws/${settings.value.userId}`);
     }
     return _gvtWebsocket;
+}
+
+export function isGvtWebsocketInitialized() {
+    return _gvtWebsocket != null;
 }
 
 export function resetWebsocketConnection() {

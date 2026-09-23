@@ -1,7 +1,12 @@
 import { ref } from "vue";
 
-export const errorList = ref<Array<string>>([]);
+const errorList = ref<Array<string>>([]);
 
-export function showError(message: string) {
-    errorList.value.push(message);
+export function useErrorQueue() {
+
+    function showError(message: string) {
+        errorList.value.push(message);
+    }
+
+    return { showError, errorList }
 }

@@ -39,11 +39,13 @@ import { votingApi } from "@/providers/gvtApiProvider";
 import { votingSession } from "@/providers/pollStateProvider";
 import { computed } from "vue";
 import { settings } from "@/providers/settingProvider";
-import { showError } from "@/providers/errorProvider";
+import { useErrorQueue } from "@/providers/errorProvider";
 
-const resetVoteCount = computed<number>(() => votingSession.value?.resetVotes.length ?? 0);
+const { showError } = useErrorQueue();
+
+const resetVoteCount = computed<number>(() => votingSession.value?.resetVotes?.length ?? 0);
 const userHasVotedReset = computed<number>(() => {
-    return votingSession.value?.resetVotes.find(rv => rv.userName == settings.value.username) ?? undefined != undefined ? 1 : 0
+    return votingSession.value?.resetVotes?.find(rv => rv.userName == settings.value.username) ?? undefined != undefined ? 1 : 0
 });
 
 async function choiceChanged(newValue: number | undefined) {

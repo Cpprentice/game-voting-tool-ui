@@ -30,7 +30,6 @@
 
 <script lang="ts" setup>
 import { settings } from '@/providers/settingProvider';
-import { showError } from '@/providers/errorProvider';
 import { onMounted } from 'vue';
 import { votingSession } from '@/providers/pollStateProvider';
 

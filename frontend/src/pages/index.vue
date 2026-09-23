@@ -36,16 +36,18 @@ import { resetApis, userApi } from '@/providers/gvtApiProvider';
 import { onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { FetchError, ResponseError } from '@cpprentice/gvt-client-api';
-import { showError } from '@/providers/errorProvider';
-import { gvtWebsocket } from '@/providers/websocket';
+import { useErrorQueue } from '@/providers/errorProvider';
+import { gvtWebsocket, resetWebsocketConnection } from '@/providers/websocket';
 
 const active = ref(false);
 
 const router = useRouter();
+const { showError } = useErrorQueue();
 
 onMounted(async () => {
     active.value = true;
     await loadLoginFields();
+    resetWebsocketConnection();
 });
 
 async function onEnter() {
