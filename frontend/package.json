@@ -3,6 +3,9 @@
   "private": true,
   "type": "module",
   "version": "0.0.0",
+  "engines": {
+    "node": ">=22.0.0 < 23.0.0"
+  },
   "scripts": {
     "dev": "vite",
     "build": "run-p type-check \"build-only {@}\" --",
@@ -12,13 +15,13 @@
     "lint": "eslint . --fix"
   },
   "dependencies": {
-    "@cpprentice/gvt-client-api": "file:..\\..\\gvt-typescript-client\\cpprentice-gvt-client-api-2.0.0-SNAPSHOT.202601212311.tgz",
+    "@cpprentice/gvt-client-api": "file:..\\..\\gvt-typescript-client\\cpprentice-gvt-client-api-2.0.0-SNAPSHOT.202601232314.tgz",
     "@mdi/font": "7.4.47",
     "@neutralinojs/lib": "^6.4.0",
     "core-js": "^3.45.1",
     "roboto-fontface": "^0.10.0",
     "vue": "^3.5.20",
-    "vuetify": "^3.9.6"
+    "vuetify": "^3.13.3"
   },
   "devDependencies": {
     "@eslint/js": "^9.34.0",

@@ -2,6 +2,9 @@
   "name": "game-voting-tool-client-dev",
   "version": "2.0.0",
   "description": "this is a wrapper package to specify the @neutralinojs/neu version",
+  "engines": {
+    "node": ">=22.0.0 < 23.0.0"
+  },
   "scripts": {
     "check-version": "neu version",
     "build": "neu build --release --embed-resources",
